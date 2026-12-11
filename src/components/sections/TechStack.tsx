@@ -13,6 +13,7 @@ import {
   SiTypescript
 } from 'react-icons/si';
 import { BsMicrosoft } from 'react-icons/bs';
+import { useLanguage } from '@/src/i18n';
 
 const techStack = [
   { name: 'Laravel', role: 'Backend Framework', icon: SiLaravel, color: '#830000' },
@@ -29,6 +30,7 @@ const techStack = [
 ];
 
 export default function TechStack() {
+  const { t } = useLanguage();
   return (
     <Section 
       id="techstack" 
@@ -59,7 +61,7 @@ export default function TechStack() {
                 {tech.name}
               </span>
               <span className="text-[10px] text-[#858184] text-center mt-0.5">
-                {tech.role}
+                {t(tech.role)}
               </span>
             </motion.div>
           );

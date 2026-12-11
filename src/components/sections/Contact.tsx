@@ -2,8 +2,10 @@ import { motion } from 'motion/react';
 import { Mail, Linkedin, Github, Send, ArrowRight, Check, Copy } from 'lucide-react';
 import { SiInstagram } from 'react-icons/si';
 import { useState } from 'react';
+import { useLanguage } from '@/src/i18n';
 
 export default function Contact() {
+  const { t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const email = "syafiranuzulla@student.ub.ac.id";
 
@@ -25,16 +27,16 @@ export default function Contact() {
             {/* Left text */}
             <div className="lg:col-span-6 space-y-3">
               <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#A9A5A7]">
-                LET'S WORK TOGETHER
+                {t("LET'S WORK TOGETHER")}
               </p>
               
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold text-white leading-tight">
-                Have a Project <br className="hidden sm:inline" />
-                in Mind?
+                {t('Have a Project')} <br className="hidden sm:inline" />
+                {t('in Mind?')}
               </h2>
 
               <p className="text-xs sm:text-sm text-[#C9C7C8] leading-relaxed max-w-md pt-1">
-                I am actively seeking opportunities to grow through internship programs, technical collaborations, or innovative projects. Let's discuss new opportunities and build something meaningful.
+                {t("I am actively seeking opportunities to grow through internship programs, technical collaborations, or innovative projects. Let's discuss new opportunities and build something meaningful.")}
               </p>
             </div>
 
@@ -46,15 +48,15 @@ export default function Contact() {
                 type="button"
                 onClick={copyEmail}
                 className="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#1C1A1B] border border-white/10 hover:border-[#830000]/40 transition-all text-left group"
-                title="Click to copy email address"
+                title={t('Click to copy email address')}
               >
                 <div className="w-10 h-10 rounded-xl bg-[#30282A] flex items-center justify-center text-[#830000] group-hover:scale-105 transition-transform">
                   <Mail size={18} />
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-white flex items-center gap-1.5">
-                    <span>Email Me</span>
-                    {copied && <span className="text-[10px] text-[#830000] font-normal">(Copied!)</span>}
+                    <span>{t('Email Me')}</span>
+                    {copied && <span className="text-[10px] text-[#830000] font-normal">{t('(Copied!)')}</span>}
                   </p>
                   <p className="text-[11px] text-[#A9A5A7] font-mono truncate max-w-[140px]">
                     {email}
@@ -74,7 +76,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <p className="text-[11px] font-bold text-white">LinkedIn</p>
-                  <p className="text-[11px] text-[#A9A5A7]">Let's connect</p>
+                  <p className="text-[11px] text-[#A9A5A7]">{t("Let's connect")}</p>
                 </div>
               </a>
 
@@ -83,7 +85,7 @@ export default function Contact() {
                 href={`mailto:${email}?subject=Collaboration%20Inquiry%20-%20Portfolio`}
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#830000] hover:bg-[#660000] text-white font-display font-bold text-sm transition-all duration-200 shadow-[0_0_25px_-5px_rgba(131,0,0,0.35)] hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
               >
-                <span>Send a Message</span>
+                <span>{t('Send a Message')}</span>
                 <ArrowRight size={16} strokeWidth={2.5} />
               </a>
 
@@ -93,7 +95,7 @@ export default function Contact() {
           {/* Social Icons row */}
           <div className="mt-8 pt-8 border-t border-white/5 flex flex-wrap items-center justify-between gap-4">
             <p className="text-xs text-[#A9A5A7]">
-              Direct connections:
+              {t('Direct connections:')}
             </p>
             <div className="flex items-center gap-3">
               <a

@@ -1,6 +1,7 @@
 import Section from '../layout/Section';
 import { motion } from 'motion/react';
 import { User, Code, Coffee, Music, Camera, Leaf, Gamepad2 } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 const interests = [
   { icon: Code, name: 'Coding', detail: 'Back-end & IoT' },
@@ -12,6 +13,7 @@ const interests = [
 ];
 
 export default function About() {
+  const { t } = useLanguage();
   return (
     <Section 
       id="about" 
@@ -34,7 +36,7 @@ export default function About() {
             </div>
             <div>
               <h3 className="text-xl sm:text-2xl font-display font-bold text-white">
-                This is Fira
+                {t('This is Fira')}
               </h3>
               <p className="text-xs text-[#830000] font-mono">Syafira Firdausi Nuzulla</p>
             </div>
@@ -42,10 +44,10 @@ export default function About() {
 
           <div className="space-y-4 text-xs sm:text-sm text-[#C9C7C8] leading-relaxed">
             <p>
-              I'm an Information Technology student at Universitas Brawijaya with a strong focus on Back-End Development, IoT systems, and building scalable web applications. I have hands-on experience with Java, PHP, and C++, and have developed web-based systems using Node js and Laravel framework.
+              {t("I'm an Information Technology student at Universitas Brawijaya with a strong focus on Back-End Development, IoT systems, and building scalable web applications. I have hands-on experience with Java, PHP, and C++, and have developed web-based systems using Node js and Laravel framework.")}
             </p>
             <p>
-              I believe technology is a powerful tool for solving real-world problems. I am always eager to learn, explore new ideas, and contribute to building meaningful digital solutions that create real impact through connected systems and data-driven intelligence.
+              {t('I believe technology is a powerful tool for solving real-world problems. I am always eager to learn, explore new ideas, and contribute to building meaningful digital solutions that create real impact through connected systems and data-driven intelligence.')}
             </p>
           </div>
 
@@ -71,9 +73,9 @@ export default function About() {
           className="lg:col-span-5 bg-[#242225] border border-white/10 rounded-3xl p-6 sm:p-8 space-y-5 shadow-xl"
         >
           <div>
-            <p className="text-[11px] font-bold text-[#A9A5A7] uppercase tracking-wider">Personal Interests</p>
-            <h3 className="text-xl font-display font-bold text-white mt-1">Beyond The Code</h3>
-            <p className="text-xs text-[#A9A5A7] mt-1">Activities and pursuits that bring balance, focus, and energy.</p>
+            <p className="text-[11px] font-bold text-[#A9A5A7] uppercase tracking-wider">{t('Personal Interests')}</p>
+            <h3 className="text-xl font-display font-bold text-white mt-1">{t('Beyond The Code')}</h3>
+            <p className="text-xs text-[#A9A5A7] mt-1">{t('Activities and pursuits that bring balance, focus, and energy.')}</p>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
@@ -89,10 +91,10 @@ export default function About() {
                   </div>
                   <div>
                     <p className="text-xs font-bold text-white group-hover:text-[#830000] transition-colors">
-                      {interest.name}
+                      {t(interest.name)}
                     </p>
                     <p className="text-[10px] text-[#858184]">
-                      {interest.detail}
+                      {t(interest.detail)}
                     </p>
                   </div>
                 </div>

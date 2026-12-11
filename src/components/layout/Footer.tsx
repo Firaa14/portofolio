@@ -1,5 +1,6 @@
 import { Github, Linkedin } from 'lucide-react';
 import { SiInstagram } from 'react-icons/si';
+import { useLanguage } from '@/src/i18n';
 
 const navLinks = [
   { name: 'Home', href: '#home' },
@@ -13,6 +14,7 @@ const navLinks = [
 ];
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="border-t border-white/5 bg-[#171719] py-12 md:py-16 text-xs text-[#A9A5A7]">
       <div className="max-w-6xl mx-auto px-6">
@@ -29,8 +31,8 @@ export default function Footer() {
               </span>
             </a>
             <p className="text-[11px] text-[#858184] leading-relaxed max-w-xs">
-              Building digital products that matter.<br />
-              Code. Systems. Hardware. Impact.
+              {t('Building digital products that matter.')}<br />
+              {t('Code. Systems. Hardware. Impact.')}
             </p>
           </div>
 
@@ -43,7 +45,7 @@ export default function Footer() {
                   href={link.href}
                   className="hover:text-[#830000] transition-colors"
                 >
-                  {link.name}
+                  {t(link.name)}
                 </a>
               ))}
             </div>
@@ -82,11 +84,11 @@ export default function Footer() {
           {/* Right Quote & Copyright */}
           <div className="md:col-span-3 md:text-right space-y-1">
             <p className="italic text-[#C9C7C8] font-serif">
-              "Better products. A brighter tomorrow."
+              {t('"Better products. A brighter tomorrow."')}
             </p>
             <p className="text-[10px] text-[#858184]">
               © {new Date().getFullYear()} Syafira Firdausi Nuzulla.<br />
-              All rights reserved.
+              {t('All rights reserved.')}
             </p>
           </div>
 

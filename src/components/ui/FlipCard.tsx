@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { useState } from 'react';
 import { cn } from '@/src/lib/utils';
 import { ExternalLink, Award } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 interface FlipCardProps {
   title: string;
@@ -23,6 +24,7 @@ export default function FlipCard({
   onImageClick,
 }: FlipCardProps) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <div
@@ -51,22 +53,22 @@ export default function FlipCard({
               <span className="p-1.5 rounded-lg bg-[#830000]/10 text-[#830000]">
                 <Award size={14} />
               </span>
-              <p className="text-xs font-bold text-[#830000] uppercase tracking-wider">{issuer}</p>
+              <p className="text-xs font-bold text-[#830000] uppercase tracking-wider">{t(issuer)}</p>
             </div>
             
             <h3 className="text-lg font-display font-bold leading-tight text-white mb-3 group-hover:text-[#830000] transition-colors line-clamp-2">
-              {title}
+              {t(title)}
             </h3>
             
             <p className="text-xs md:text-sm text-[#C9C7C8] line-clamp-4 leading-relaxed">
-              {description}
+              {t(description)}
             </p>
           </div>
           
           <div className="flex items-center justify-between pt-4 border-t border-white/5">
             <span className="text-xs font-medium text-[#858184] uppercase tracking-wider">{date}</span>
             <div className="flex items-center gap-1.5 text-xs font-semibold text-[#830000] group-hover:translate-x-0.5 transition-transform">
-              <span>View Credential</span>
+              <span>{t('View Credential')}</span>
               <ExternalLink size={13} />
             </div>
           </div>
@@ -76,7 +78,7 @@ export default function FlipCard({
         <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-2xl overflow-hidden bg-[#1C1A1B] border border-[#830000]/30 p-3 flex flex-col items-center justify-center">
           <img
             src={imageUrl}
-            alt={title}
+            alt={t(title)}
             className="w-full h-full object-contain rounded-xl hover:scale-105 transition-transform duration-300"
             referrerPolicy="no-referrer"
           />

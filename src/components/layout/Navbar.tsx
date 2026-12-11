@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { cn } from '@/src/lib/utils';
 import ThemeToggle from '../ui/ThemeToggle';
+import { useLanguage } from '@/src/i18n';
 
 const navItems = [
   { name: 'Home', href: '#home' },
@@ -16,6 +17,7 @@ const navItems = [
 ];
 
 export default function Navbar() {
+  const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -53,37 +55,55 @@ export default function Navbar() {
               href={item.href}
               className="text-[#C9C7C8] hover:text-[#830000] transition-colors relative py-1"
             >
-              {item.name}
+              {t(item.name)}
             </a>
           ))}
         </div>
 
         {/* Right CTA / Action */}
         <div className="hidden sm:flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'id' ? 'en' : 'id')}
+            aria-label={t(language === 'id' ? 'Switch language to English' : 'Ganti bahasa ke Indonesia')}
+            title={t(language === 'id' ? 'Switch language to English' : 'Ganti bahasa ke Indonesia')}
+            className="h-10 px-3 rounded-full bg-[#242225] border border-white/10 hover:border-[#830000]/30 text-xs font-bold text-[#C9C7C8] hover:text-[#830000] transition-colors"
+          >
+            {language === 'id' ? 'ID' : 'EN'}
+          </button>
           <ThemeToggle />
           
           <a
             href="#contact"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#830000] hover:bg-[#660000] text-white font-display font-bold text-xs md:text-sm transition-all duration-200 shadow-[0_0_20px_-3px_rgba(131,0,0,0.3)] hover:shadow-[0_0_25px_0px_rgba(131,0,0,0.45)] hover:scale-[1.02] active:scale-[0.98]"
           >
-            <span>Let's Work Together</span>
+            <span>{t("Let's Work Together")}</span>
             <ArrowRight size={14} strokeWidth={2.5} />
           </a>
         </div>
 
         {/* Mobile Hamburger */}
         <div className="flex sm:hidden items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'id' ? 'en' : 'id')}
+            aria-label={t(language === 'id' ? 'Switch language to English' : 'Ganti bahasa ke Indonesia')}
+            title={t(language === 'id' ? 'Switch language to English' : 'Ganti bahasa ke Indonesia')}
+            className="h-9 px-2.5 rounded-full bg-[#242225] border border-white/10 text-xs font-bold text-[#C9C7C8]"
+          >
+            {language === 'id' ? 'ID' : 'EN'}
+          </button>
           <ThemeToggle />
           <a
             href="#contact"
             className="px-3 py-1.5 rounded-full bg-[#830000] text-white font-bold text-xs"
           >
-            Contact
+            {t('Contact')}
           </a>
           <button
             className="p-2 text-[#C9C7C8] hover:text-white transition-colors"
             onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={t('Toggle navigation menu')}
           >
             {isOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
@@ -107,7 +127,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="px-3 py-2 rounded-lg text-sm font-medium text-[#C9C7C8] hover:text-[#830000] hover:bg-white/[0.03] transition-colors"
                 >
-                  {item.name}
+                  {t(item.name)}
                 </a>
               ))}
               <div className="pt-2 border-t border-white/10">
@@ -116,7 +136,7 @@ export default function Navbar() {
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#830000] text-white font-bold text-sm"
                 >
-                  <span>Let's Work Together</span>
+                  <span>{t("Let's Work Together")}</span>
                   <ArrowRight size={14} />
                 </a>
               </div>

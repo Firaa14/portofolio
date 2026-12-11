@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth dark">
+<html lang="id" class="scroll-smooth dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,6 +7,8 @@
       (function () {
         var saved = localStorage.getItem("theme");
         var isDark = saved ? saved === "dark" : true;
+        var savedLanguage = localStorage.getItem("language");
+        document.documentElement.lang = savedLanguage === "en" ? "en" : "id";
         document.documentElement.classList.toggle("dark", isDark);
         document.documentElement.classList.toggle("light", !isDark);
       })();

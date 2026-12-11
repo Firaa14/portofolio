@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import Section from '../layout/Section';
 import { MapPin, Building2, Calendar, Award, ExternalLink } from 'lucide-react';
 import { generateResumePdf } from '@/src/utils/generateResumePdf';
+import { useLanguage } from '@/src/i18n';
 
 const experiences = [
   {
@@ -52,6 +53,7 @@ const experiences = [
 ];
 
 export default function Experience() {
+  const { t } = useLanguage();
   return (
     <Section 
       id="experience" 
@@ -78,7 +80,7 @@ export default function Experience() {
 
             {/* Date label on the left (on desktop) */}
             <div className="md:absolute md:-left-36 md:top-1 text-xs font-semibold text-[#A9A5A7] group-hover:text-[#830000] transition-colors mb-1 md:mb-0 md:text-right md:w-28">
-              {exp.period}
+              {t(exp.period)}
             </div>
 
             {/* Timeline Card */}
@@ -86,17 +88,17 @@ export default function Experience() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base md:text-lg font-display font-bold text-white group-hover:text-[#830000] transition-colors">
-                    {exp.title}
+                    {t(exp.title)}
                   </h3>
                   <p className="text-xs font-medium text-[#830000] flex items-center gap-1.5 mt-0.5">
                     <Building2 size={13} />
-                    <span>{exp.company}</span>
+                    <span>                    {t(exp.company)}</span>
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 text-xs text-[#A9A5A7] self-start sm:self-auto">
                   <span className="px-2.5 py-0.5 rounded-full bg-[#30282A] text-[#830000] border border-[#830000]/20 text-[11px] font-semibold">
-                    {exp.type}
+                    {t(exp.type)}
                   </span>
                   <span className="flex items-center gap-1">
                     <MapPin size={12} />
@@ -106,7 +108,7 @@ export default function Experience() {
               </div>
 
               <p className="text-xs md:text-sm text-[#C9C7C8] leading-relaxed">
-                {exp.description}
+                {t(exp.description)}
               </p>
 
               <div className="flex flex-wrap gap-1.5 pt-1">
@@ -115,7 +117,7 @@ export default function Experience() {
                     key={tag}
                     className="px-2.5 py-0.5 rounded-md text-[11px] font-medium bg-[#30282A] text-[#C9C7C8] border border-white/5"
                   >
-                    {tag}
+                    {t(tag)}
                   </span>
                 ))}
               </div>

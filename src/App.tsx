@@ -14,8 +14,10 @@ import Footer from './components/layout/Footer';
 import { motion, useScroll, useSpring } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useLanguage } from './i18n';
 
 export default function App() {
+  const { t } = useLanguage();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -85,7 +87,7 @@ export default function App() {
           whileTap={{ scale: 0.95 }}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="fixed bottom-6 right-6 w-11 h-11 rounded-full bg-[#242225]/90 backdrop-blur-md border border-white/10 hover:border-[#830000]/40 flex items-center justify-center text-[#830000] shadow-2xl z-40 transition-colors"
-          title="Back to Top"
+          title={t('Back to Top')}
         >
           <ArrowUp size={18} strokeWidth={2.5} />
         </motion.button>

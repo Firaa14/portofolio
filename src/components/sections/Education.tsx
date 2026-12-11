@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import Section from '../layout/Section';
 import { GraduationCap, Calendar, X, MapPin, ChevronDown, Building2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/src/i18n';
 
 const education = [
   {
@@ -51,6 +52,7 @@ const education = [
 ];
 
 export default function Education() {
+  const { t } = useLanguage();
   const [selectedImage, setSelectedImage] = useState<{ url: string; alt: string } | null>(null);
 
   useEffect(() => {
@@ -89,13 +91,13 @@ export default function Education() {
               >
                 <img
                   src={edu.image}
-                  alt={edu.school}
+                  alt={t(edu.school)}
                   className="w-full h-full object-cover group-hover/img:scale-105 transition-transform duration-500"
                   referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover/img:bg-transparent transition-colors" />
                 <div className="absolute bottom-2 right-2 px-2 py-1 rounded-md bg-[#171719]/80 text-[10px] text-[#830000] font-mono">
-                  Click to enlarge
+                  {t('Click to enlarge')}
                 </div>
               </div>
 
@@ -103,17 +105,17 @@ export default function Education() {
               <div className="flex-1 space-y-3">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#830000] uppercase tracking-wider">
                   <GraduationCap size={15} />
-                  <span>{edu.school}</span>
+                  <span>{t(edu.school)}</span>
                 </div>
 
                 <h3 className="text-2xl md:text-3xl font-display font-extrabold text-white leading-tight">
-                  {edu.degree}
+                  {t(edu.degree)}
                 </h3>
 
                 <div className="flex flex-wrap items-center gap-4 text-xs text-[#A9A5A7]">
                   <span className="flex items-center gap-1.5 font-medium">
                     <Calendar size={13} className="text-[#830000]" />
-                    <span>{edu.period}</span>
+                    <span>{t(edu.period)}</span>
                   </span>
                   <span className="flex items-center gap-1.5 font-medium">
                     <MapPin size={13} className="text-[#830000]" />
@@ -122,7 +124,7 @@ export default function Education() {
                 </div>
 
                 <p className="text-xs md:text-sm text-[#C9C7C8] leading-relaxed pt-1">
-                  {edu.description}
+                  {t(edu.description)}
                 </p>
               </div>
             </div>
@@ -131,7 +133,7 @@ export default function Education() {
             {edu.experiences && edu.experiences.length > 0 && (
               <div className="pt-6 border-t border-white/5 space-y-3">
                 <p className="text-[11px] font-bold text-[#A9A5A7] uppercase tracking-wider">
-                  Key Experiences & Roles During This Period
+                  {t('Key Experiences & Roles During This Period')}
                 </p>
                 <div className="grid grid-cols-1 gap-3">
                   {edu.experiences.map((exp) => (
@@ -145,20 +147,20 @@ export default function Education() {
                       >
                         <img
                           src={exp.image}
-                          alt={exp.title}
+                          alt={t(exp.title)}
                           className="w-full h-full object-cover group-hover/sub:scale-105 transition-transform duration-300"
                           referrerPolicy="no-referrer"
                         />
                       </div>
                       <div className="flex-1 space-y-1">
                         <span className="text-[11px] font-semibold text-[#830000]">
-                          {exp.year}
+                          {t(exp.year)}
                         </span>
                         <h4 className="text-sm font-bold text-white group-hover/sub:text-[#830000] transition-colors leading-snug">
-                          {exp.title}
+                          {t(exp.title)}
                         </h4>
                         <p className="text-xs text-[#A9A5A7] leading-relaxed">
-                          {exp.description}
+                          {t(exp.description)}
                         </p>
                       </div>
                     </div>
@@ -201,7 +203,7 @@ export default function Education() {
                 <X size={20} />
               </button>
               <p className="text-xs text-[#C9C7C8] mt-3 font-medium text-center">
-                {selectedImage.alt} — Click outside or press ESC to close
+                {t(selectedImage.alt)} — {t('Click outside or press ESC to close')}
               </p>
             </motion.div>
           </motion.div>

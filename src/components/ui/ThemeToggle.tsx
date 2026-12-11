@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
 import { Sun, Moon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '@/src/i18n';
 
 export default function ThemeToggle() {
+  const { t } = useLanguage();
   const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   useEffect(() => {
@@ -23,8 +25,8 @@ export default function ThemeToggle() {
   return (
     <motion.button
       type="button"
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-      title={isDark ? 'Light mode' : 'Dark mode'}
+      aria-label={t(isDark ? 'Switch to light mode' : 'Switch to dark mode')}
+      title={t(isDark ? 'Light mode' : 'Dark mode')}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
       onClick={toggleTheme}

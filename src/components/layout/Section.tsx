@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { ReactNode } from 'react';
 import { cn } from '@/src/lib/utils';
 import { ArrowUpRight } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 interface SectionProps {
   id: string;
@@ -30,6 +31,8 @@ export default function Section({
   containerClassName,
   bgColor = 'bg-transparent'
 }: SectionProps) {
+  const { t } = useLanguage();
+
   return (
     <section 
       id={id} 
@@ -48,17 +51,17 @@ export default function Section({
               <div>
                 {tag && (
                   <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#A9A5A7] mb-2.5">
-                    {tag}
+                    {t(tag)}
                   </p>
                 )}
                 {title && (
                   <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold tracking-tight text-white">
-                    {title}
+                    {t(title)}
                   </h2>
                 )}
                 {subtitle && (
                   <p className="text-sm md:text-base text-[#C9C7C8] max-w-2xl mt-3 leading-relaxed">
-                    {subtitle}
+                    {t(subtitle)}
                   </p>
                 )}
               </div>
@@ -75,7 +78,7 @@ export default function Section({
                   whileHover={{ x: 3 }}
                   className="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-[#830000] hover:text-[#660000] transition-colors whitespace-nowrap self-start md:self-end"
                 >
-                  <span>{actionText}</span>
+                  <span>{t(actionText)}</span>
                   <ArrowUpRight size={16} />
                 </motion.a>
               )}

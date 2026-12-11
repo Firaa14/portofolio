@@ -3,6 +3,7 @@ import Section from '../layout/Section';
 import FlipCard from '../ui/FlipCard';
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 const honors = [
   {
@@ -22,6 +23,7 @@ const honors = [
 ];
 
 export default function Honored() {
+  const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -75,7 +77,7 @@ export default function Honored() {
             >
               <img
                 src={modalImage}
-                alt="Award preview"
+                alt={t('Award preview')}
                 className="max-w-full max-h-[85vh] object-contain rounded-2xl border border-white/10 shadow-2xl"
               />
               <button

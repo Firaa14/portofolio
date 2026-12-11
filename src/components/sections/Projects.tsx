@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { ArrowUpRight, Github, ExternalLink } from 'lucide-react';
 import { useState } from 'react';
 import Section from '../layout/Section';
+import { useLanguage } from '@/src/i18n';
 
 interface Project {
   title: string;
@@ -76,6 +77,7 @@ const projects: Project[] = [
 
 function ProjectCard({ project, index }: { project: Project; index: number; key?: string }) {
   const [expanded, setExpanded] = useState(false);
+  const { t } = useLanguage();
   const maxLength = 110;
   const isLong = project.description.length > maxLength;
 
@@ -93,7 +95,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
         <div className="relative aspect-[16/10] overflow-hidden bg-[#1C1A1B]">
           <img
             src={project.image}
-            alt={project.title}
+            alt={t(project.title)}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             referrerPolicy="no-referrer"
           />
@@ -102,7 +104,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
           {/* Top Pill Category Tag (as shown in reference image) */}
           <div className="absolute top-3 left-3">
             <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-[#1C1A1B]/90 backdrop-blur-md text-[#830000] border border-[#830000]/30 shadow-md">
-              {project.category}
+              {t(project.category)}
             </span>
           </div>
 
@@ -114,7 +116,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-1.5 rounded-full bg-[#1C1A1B]/80 backdrop-blur-md text-white hover:text-[#830000] border border-white/10 transition-colors"
-                title="View GitHub Repository"
+                title={t('View GitHub Repository')}
               >
                 <Github size={14} />
               </a>
@@ -125,7 +127,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-1.5 rounded-full bg-[#1C1A1B]/80 backdrop-blur-md text-white hover:text-[#830000] border border-white/10 transition-colors"
-                title="Open Project Demo / Link"
+                title={t('Open Project Demo / Link')}
               >
                 <ExternalLink size={14} />
               </a>
@@ -136,11 +138,11 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
         {/* Content Section */}
         <div className="p-5 space-y-2.5">
           <h3 className="text-base font-display font-bold text-white group-hover:text-[#830000] transition-colors leading-snug">
-            {project.title}
+            {t(project.title)}
           </h3>
 
           <p className="text-xs md:text-sm text-[#A9A5A7] leading-relaxed">
-            {expanded ? project.description : (isLong ? project.description.slice(0, maxLength) + '...' : project.description)}
+            {expanded ? t(project.description) : (isLong ? t(project.description).slice(0, maxLength) + '...' : t(project.description))}
           </p>
 
           {isLong && (
@@ -149,7 +151,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
               onClick={() => setExpanded(!expanded)}
               className="text-[11px] font-semibold text-[#830000] hover:underline"
             >
-              {expanded ? 'Show Less' : 'Read More'}
+              {t(expanded ? 'Show Less' : 'Read More')}
             </button>
           )}
         </div>
@@ -163,7 +165,7 @@ function ProjectCard({ project, index }: { project: Project; index: number; key?
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#830000] transition-colors"
         >
-          <span>View Project</span>
+          <span>{t('View Project')}</span>
           <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </a>
 

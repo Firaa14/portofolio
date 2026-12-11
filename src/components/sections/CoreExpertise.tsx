@@ -1,5 +1,6 @@
 import { motion } from 'motion/react';
 import { Cpu, Code2, Eye, BarChart3, ArrowRight } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 const expertiseList = [
   {
@@ -25,6 +26,7 @@ const expertiseList = [
 ];
 
 export default function CoreExpertise() {
+  const { t } = useLanguage();
   return (
     <section className="py-16 md:py-24 relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-6 relative z-10">
@@ -39,16 +41,16 @@ export default function CoreExpertise() {
             className="lg:col-span-5 space-y-5"
           >
             <p className="text-xs uppercase tracking-[0.2em] font-bold text-[#A9A5A7]">
-              CORE EXPERTISE
+              {t('CORE EXPERTISE')}
             </p>
             
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-white leading-tight">
-              From Ideas to <br className="hidden sm:inline" />
-              Impactful Products
+              {t('From Ideas to ')}<br className="hidden sm:inline" />
+              {t('Impactful Products')}
             </h2>
 
             <p className="text-sm md:text-base text-[#C9C7C8] leading-relaxed">
-              I combine analytical thinking, clean code, and a deep understanding of connected systems to build digital solutions that bridge physical hardware and web applications.
+              {t('I combine analytical thinking, clean code, and a deep understanding of connected systems to build digital solutions that bridge physical hardware and web applications.')}
             </p>
 
             <div className="pt-2">
@@ -56,7 +58,7 @@ export default function CoreExpertise() {
                 href="#about"
                 className="inline-flex items-center gap-2 text-xs md:text-sm font-semibold text-[#830000] hover:text-[#660000] transition-colors group"
               >
-                <span>Learn More About Me</span>
+                <span>{t('Learn More About Me')}</span>
                 <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
@@ -81,10 +83,10 @@ export default function CoreExpertise() {
                       <IconComp size={22} strokeWidth={1.8} />
                     </div>
                     <h3 className="text-base font-display font-bold text-white mb-2 group-hover:text-[#830000] transition-colors">
-                      {item.title}
+                      {t(item.title)}
                     </h3>
                     <p className="text-xs md:text-sm text-[#A9A5A7] leading-relaxed">
-                      {item.description}
+                      {t(item.description)}
                     </p>
                   </div>
                 </motion.div>

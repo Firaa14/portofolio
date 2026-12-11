@@ -1,8 +1,10 @@
 import { motion } from 'motion/react';
 import { ArrowRight, Download } from 'lucide-react';
 import { generateResumePdf } from '@/src/utils/generateResumePdf';
+import { useLanguage } from '@/src/i18n';
 
 export default function Hero() {
+  const { t } = useLanguage();
   return (
     <section id="home" className="relative min-h-[90vh] flex items-center pt-28 md:pt-36 pb-16 overflow-hidden">
       {/* Background glow effects */}
@@ -23,17 +25,17 @@ export default function Hero() {
             {/* Main Heading */}
             <div className="space-y-1">
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.08]">
-                Hi, I'm <br />
+                {t("Hi, I'm")} <br />
                 <span className="text-[#830000]">Syafira Firdausi Nuzulla</span>
               </h1>
             </div>
 
             {/* Subtitle / Intro */}
             <p className="text-sm md:text-base text-[#C9C7C8] leading-relaxed max-w-xl">
-              Information Technology student at Universitas Brawijaya. Focus on Full stack development and IoT systems.
+              {t('Information Technology student at Universitas Brawijaya. Focus on Full stack development and IoT systems.')}
             </p>
             <p className="text-sm md:text-base text-[#C9C7C8] leading-relaxed max-w-xl">
-               System Owner (IT) Intern at PT PLN Nusantara Power | Bank Indonesia Scholarship Awardee (GenBI).
+              {t('System Owner (IT) Intern at PT PLN Nusantara Power | Bank Indonesia Scholarship Awardee (GenBI).')}
             </p>
 
             {/* CTAs */}
@@ -42,7 +44,7 @@ export default function Hero() {
                 href="#projects"
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#830000] hover:bg-[#660000] text-white font-display font-bold text-sm transition-all duration-200 shadow-[0_0_25px_-5px_rgba(131,0,0,0.35)] hover:scale-[1.02] active:scale-[0.98]"
               >
-                <span>View My Work</span>
+                <span>{t('View My Work')}</span>
                 <ArrowRight size={16} strokeWidth={2.5} />
               </a>
 
@@ -52,7 +54,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#242225] hover:bg-[#30282A] border border-white/10 hover:border-[#830000]/30 text-white font-medium text-sm transition-all duration-200"
               >
                 <Download size={15} className="text-[#830000]" />
-                <span>Download Resume</span>
+                <span>{t('Download Resume')}</span>
               </button>
             </div>
 
@@ -60,19 +62,19 @@ export default function Hero() {
             <div className="grid grid-cols-4 gap-3 sm:gap-6 pt-8 border-t border-white/10 max-w-xl">
               <div>
                 <div className="text-2xl sm:text-3xl font-display font-black text-white">5+</div>
-                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">Projects Delivered</p>
+                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">{t('Projects Delivered')}</p>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-display font-black text-white">2+</div>
-                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">Years Study</p>
+                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">{t('Years Study')}</p>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-display font-black text-white">10+</div>
-                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">Tech Skills</p>
+                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">{t('Tech Skills')}</p>
               </div>
               <div>
                 <div className="text-2xl sm:text-3xl font-display font-black text-[#830000]">100%</div>
-                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">Commitment</p>
+                <p className="text-[11px] sm:text-xs text-[#A9A5A7] mt-1 font-medium">{t('Commitment')}</p>
               </div>
             </div>
           </motion.div>
@@ -101,7 +103,7 @@ export default function Hero() {
                 <p className="text-[#830000] font-semibold">const engineer = &#123;</p>
                 <p className="pl-2">name: <span className="text-white">"Syafira"</span>,</p>
                 <p className="pl-2">focus: <span className="text-[#830000]">"IoT & Web"</span>,</p>
-                <p className="pl-2">status: <span className="text-[#B85C68]">"Active"</span></p>
+                <p className="pl-2">status: <span className="text-[#B85C68]">"{t('Active')}"</span></p>
                 <p className="text-[#830000] font-semibold">&#125;;</p>
               </motion.div>
 
@@ -113,10 +115,10 @@ export default function Hero() {
                 className="absolute -top-4 -left-6 sm:-left-10 z-20 hidden sm:block text-left"
               >
                 <p className="font-handwriting text-2xl sm:text-3xl text-[#830000] leading-tight select-none rotate-[-6deg]">
-                  Ideas<br />
-                  Hardware<br />
-                  Systems<br />
-                  <span className="text-white underline decoration-[#830000]">Impact</span>
+                  {t('Ideas')}<br />
+                  {t('Hardware')}<br />
+                  {t('Systems')}<br />
+                  <span className="text-white underline decoration-[#830000]">{t('Impact')}</span>
                 </p>
               </motion.div>
 
@@ -136,7 +138,7 @@ export default function Hero() {
                 <div className="absolute bottom-4 left-4 right-4 z-10 flex items-center justify-between p-3 rounded-2xl bg-[#171719]/80 backdrop-blur-md border border-white/10">
                   <div>
                     <p className="text-xs font-bold text-white">Syafira Firdausi Nuzulla</p>
-                    <p className="text-[10px] text-[#830000] font-mono">Information Technology • UB</p>
+                    <p className="text-[10px] text-[#830000] font-mono">{t('Information Technology • UB')}</p>
                   </div>
                   <div className="w-2.5 h-2.5 rounded-full bg-[#830000] animate-ping" />
                 </div>

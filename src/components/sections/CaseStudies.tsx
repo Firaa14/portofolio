@@ -2,13 +2,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUpRight, X, Calendar, MapPin, Building2, Trophy } from 'lucide-react';
 import { useState } from 'react';
 import Section from '../layout/Section';
+import { useLanguage } from '@/src/i18n';
 
 const caseStudies = [
   {
     id: "pln",
     badge: "Case Study",
     title: "Web-Based Asset Health Mapping for Hydroelectric Power Plants",
-    organization: "PT PLN Nusantara Power Unit Pembangkitan Brantas",
+    organization: "PLN Nusantara Power Unit Pembangkitan Brantas",
     role: "IT Intern - System Owner",
     period: "August - December 2026",
     location: "Malang / Karangkates, East Java",
@@ -41,6 +42,7 @@ const caseStudies = [
 ];
 
 export default function CaseStudies() {
+  const { t } = useLanguage();
   const [activeModal, setActiveModal] = useState<typeof caseStudies[0] | null>(null);
 
   return (
@@ -69,7 +71,7 @@ export default function CaseStudies() {
               <div className="sm:w-5/12 relative aspect-[16/10] sm:aspect-auto overflow-hidden bg-[#1C1A1B]">
                 <img
                   src={study.image}
-                  alt={study.title}
+                  alt={t(study.title)}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   referrerPolicy="no-referrer"
                 />
@@ -78,7 +80,7 @@ export default function CaseStudies() {
                 {/* Pill Tag */}
                 <div className="absolute top-3 left-3">
                   <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#171719]/90 text-[#830000] border border-[#830000]/30">
-                    {study.badge}
+                    {t(study.badge)}
                   </span>
                 </div>
               </div>
@@ -88,15 +90,15 @@ export default function CaseStudies() {
                 <div>
                   <p className="text-[11px] font-semibold text-[#A9A5A7] uppercase tracking-wider mb-1 flex items-center gap-1.5">
                     <Building2 size={12} className="text-[#830000]" />
-                    <span className="truncate">{study.organization}</span>
+                    <span className="truncate">{t(study.organization)}</span>
                   </p>
                   
                   <h3 className="text-base sm:text-lg font-display font-bold text-white group-hover:text-[#830000] transition-colors leading-snug">
-                    {study.title}
+                    {t(study.title)}
                   </h3>
 
                   <p className="text-xs text-[#C9C7C8] leading-relaxed mt-2 line-clamp-3">
-                    {study.summary}
+                    {t(study.summary)}
                   </p>
                 </div>
 
@@ -106,7 +108,7 @@ export default function CaseStudies() {
                     onClick={() => setActiveModal(study)}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#830000] hover:underline"
                   >
-                    <span>Read Case Study</span>
+                    <span>{t('Read Case Study')}</span>
                     <ArrowUpRight size={14} />
                   </button>
                 </div>
@@ -145,23 +147,23 @@ export default function CaseStudies() {
 
               {/* Modal Header */}
               <div>
-                <span className="badge-maroon text-[11px] mb-2">{activeModal.badge}</span>
+                <span className="badge-maroon text-[11px] mb-2">{t(activeModal.badge)}</span>
                 <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white mt-2 leading-tight">
-                  {activeModal.title}
+                  {t(activeModal.title)}
                 </h3>
                 
                 <div className="flex flex-wrap gap-4 text-xs text-[#A9A5A7] mt-3 pt-3 border-t border-white/5">
                   <div className="flex items-center gap-1.5">
                     <Building2 size={13} className="text-[#830000]" />
-                    <span>{activeModal.organization}</span>
+                    <span>{t(activeModal.organization)}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Calendar size={13} className="text-[#830000]" />
-                    <span>{activeModal.period}</span>
+                    <span>{t(activeModal.period)}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <MapPin size={13} className="text-[#830000]" />
-                    <span>{activeModal.location}</span>
+                    <span>{t(activeModal.location)}</span>
                   </div>
                 </div>
               </div>
@@ -170,7 +172,7 @@ export default function CaseStudies() {
               <div className="rounded-2xl overflow-hidden border border-white/10 aspect-[16/9] bg-black">
                 <img
                   src={activeModal.image}
-                  alt={activeModal.title}
+                  alt={t(activeModal.title)}
                   className="w-full h-full object-cover"
                   referrerPolicy="no-referrer"
                 />
@@ -179,20 +181,20 @@ export default function CaseStudies() {
               {/* Story Narrative */}
               <div className="space-y-3 text-sm text-[#ECEAEC] leading-relaxed">
                 {activeModal.fullStory.map((paragraph, i) => (
-                  <p key={i}>{paragraph}</p>
+                  <p key={i}>{t(paragraph)}</p>
                 ))}
               </div>
 
               {/* Highlights Pill Badges */}
               <div className="pt-4 border-t border-white/10">
-                <p className="text-xs uppercase tracking-wider font-bold text-[#A9A5A7] mb-3">Key Highlights</p>
+                <p className="text-xs uppercase tracking-wider font-bold text-[#A9A5A7] mb-3">{t('Key Highlights')}</p>
                 <div className="flex flex-wrap gap-2">
                   {activeModal.highlights.map((h) => (
                     <span
                       key={h}
                       className="px-3 py-1 rounded-full text-xs font-semibold bg-[#30282A] text-[#830000] border border-[#830000]/20"
                     >
-                      ✓ {h}
+                      ✓ {t(h)}
                     </span>
                   ))}
                 </div>

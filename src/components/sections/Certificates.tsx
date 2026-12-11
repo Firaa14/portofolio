@@ -3,6 +3,7 @@ import Section from '../layout/Section';
 import FlipCard from '../ui/FlipCard';
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 const certificates = [
   {
@@ -78,6 +79,7 @@ const certificates = [
 ];
 
 export default function Certificates() {
+  const { t } = useLanguage();
   const [modalImage, setModalImage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -131,7 +133,7 @@ export default function Certificates() {
             >
               <img
                 src={modalImage}
-                alt="Certificate preview"
+                alt={t('Certificate preview')}
                 className="max-w-full max-h-[85vh] object-contain rounded-2xl border border-white/10 shadow-2xl"
               />
               <button

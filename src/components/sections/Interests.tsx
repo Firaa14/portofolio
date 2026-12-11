@@ -1,6 +1,7 @@
 import Section from '../layout/Section';
 import { motion } from 'motion/react';
 import { Code, Music, Camera, Gamepad2, Leaf, Coffee } from 'lucide-react';
+import { useLanguage } from '@/src/i18n';
 
 const interests = [
   { icon: Code, name: 'Coding', color: 'text-[#B85C68]', bgColor: 'from-[#830000]/20 to-[#660000]/10' },
@@ -12,11 +13,12 @@ const interests = [
 ];
 
 export default function Interests() {
+  const { t } = useLanguage();
   return (
     <Section 
       id="interests" 
-      title="Yang Saya Sukai" 
-      subtitle="Hal-hal yang membuat hidup lebih bermakna dan menyenangkan."
+      title="What I Enjoy"
+      subtitle="Things that make life more meaningful and enjoyable."
     >
       <div className="flex justify-center">
         <div className="grid grid-cols-3 gap-4 md:gap-6 max-w-2xl w-full">
@@ -34,7 +36,7 @@ export default function Interests() {
                 <interest.icon size={24} className="md:w-[28px] md:h-[28px]" />
               </div>
               <span className="text-xs md:text-sm font-semibold text-stone-200 text-center group-hover:text-white transition-colors">
-                {interest.name}
+                {t(interest.name)}
               </span>
             </motion.div>
           ))}
